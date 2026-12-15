@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { apodDownloadUrl, fetchApod } from "../api.js";
 import DetailView from "../components/DetailView.jsx";
+import FavoriteButton from "../components/FavoriteButton.jsx";
 import { formatDate } from "../format.js";
 import useFetch from "../useFetch.js";
 
@@ -31,6 +32,12 @@ export default function ApodDetail() {
         ["Sursă", "NASA Astronomy Picture of the Day"],
       ]}
     >
+      <FavoriteButton
+        itemType="apod"
+        itemId={apod.date}
+        title={apod.title}
+        thumbnailUrl={apod.image_url || apod.hd_image_url}
+      />
       {apod.video_url && (
         <a className="btn" href={apod.video_url} target="_blank" rel="noreferrer">
           Deschide video

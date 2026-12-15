@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { fetchImage, imageDownloadUrl } from "../api.js";
 import DetailView from "../components/DetailView.jsx";
+import FavoriteButton from "../components/FavoriteButton.jsx";
 import { formatDate } from "../format.js";
 import useFetch from "../useFetch.js";
 
@@ -31,6 +32,13 @@ export default function ImageDetail() {
         ["Centru NASA", image.center],
         ["ID NASA", image.nasa_id],
       ]}
-    />
+    >
+      <FavoriteButton
+        itemType="image"
+        itemId={image.nasa_id}
+        title={image.title}
+        thumbnailUrl={image.thumbnail_url || image.image_url}
+      />
+    </DetailView>
   );
 }
